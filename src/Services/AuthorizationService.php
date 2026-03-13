@@ -100,8 +100,7 @@ class AuthorizationService implements AuthorizationServiceInterface
     {
         $roles = [];
         
-        foreach ($user->getRoles() as $userRole) {
-            $role = $userRole->getRole();
+        foreach ($user->getRoles() as $role) {
             if ($role !== null) {
                 $roles[] = $role->getName();
             }
@@ -117,14 +116,12 @@ class AuthorizationService implements AuthorizationServiceInterface
     {
         $permissions = [];
         
-        foreach ($user->getRoles() as $userRole) {
-            $role = $userRole->getRole();
+        foreach ($user->getRoles() as $role) {
             if ($role === null) {
                 continue;
             }
             
-            foreach ($role->getPermissions() as $rolePermission) {
-                $permission = $rolePermission->getPermission();
+            foreach ($role->getPermissions() as $permission) {
                 if ($permission !== null) {
                     $permissions[] = $permission->getName();
                 }
