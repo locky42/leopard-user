@@ -58,11 +58,7 @@ class RoleTest extends TestCase
         $permission = new Permission();
         $permission->setName('create_posts');
 
-        $rolePermission = new RolePermissions();
-        $rolePermission->setPermission($permission);
-        $rolePermission->setRole($this->role);
-
-        $this->role->addPermission($rolePermission);
+        $this->role->addPermission($permission);
         $permissions = $this->role->getPermissions();
         
         $this->assertNotEmpty($permissions);
@@ -73,11 +69,7 @@ class RoleTest extends TestCase
         $permission = new Permission();
         $permission->setName('delete_users');
 
-        $rolePermission = new RolePermissions();
-        $rolePermission->setPermission($permission);
-        $rolePermission->setRole($this->role);
-
-        $this->role->addPermission($rolePermission);
+        $this->role->addPermission($permission);
         
         $this->assertTrue($this->role->hasPermission('delete_users'));
         $this->assertFalse($this->role->hasPermission('edit_settings'));
@@ -88,14 +80,10 @@ class RoleTest extends TestCase
         $permission = new Permission();
         $permission->setName('view_reports');
 
-        $rolePermission = new RolePermissions();
-        $rolePermission->setPermission($permission);
-        $rolePermission->setRole($this->role);
-
-        $this->role->addPermission($rolePermission);
+        $this->role->addPermission($permission);
         $this->assertTrue($this->role->hasPermission('view_reports'));
 
-        $this->role->removePermission($rolePermission);
+        $this->role->removePermission($permission);
         $this->assertFalse($this->role->hasPermission('view_reports'));
     }
 
@@ -107,16 +95,8 @@ class RoleTest extends TestCase
         $permission2 = new Permission();
         $permission2->setName('write');
 
-        $rolePermission1 = new RolePermissions();
-        $rolePermission1->setPermission($permission1);
-        $rolePermission1->setRole($this->role);
-
-        $rolePermission2 = new RolePermissions();
-        $rolePermission2->setPermission($permission2);
-        $rolePermission2->setRole($this->role);
-
-        $this->role->addPermission($rolePermission1);
-        $this->role->addPermission($rolePermission2);
+        $this->role->addPermission($permission1);
+        $this->role->addPermission($permission2);
 
         $this->assertTrue($this->role->hasPermission('read'));
         $this->assertTrue($this->role->hasPermission('write'));

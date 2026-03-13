@@ -3,7 +3,6 @@
 namespace Leopard\User\Tests;
 
 use Leopard\User\Models\User;
-use Leopard\User\Models\UserRole;
 use Leopard\User\Models\Role;
 use PHPUnit\Framework\TestCase;
 
@@ -56,12 +55,8 @@ class UserTest extends TestCase
     {
         $role = new Role();
         $role->setName('admin');
-        
-        $userRole = new UserRole();
-        $userRole->setRole($role);
-        $userRole->setUser($this->user);
 
-        $this->user->addRole($userRole);
+        $this->user->addRole($role);
         $roles = $this->user->getRoles();
         $this->assertNotEmpty($roles);
     }
@@ -70,12 +65,8 @@ class UserTest extends TestCase
     {
         $role = new Role();
         $role->setName('admin');
-        
-        $userRole = new UserRole();
-        $userRole->setRole($role);
-        $userRole->setUser($this->user);
 
-        $this->user->addRole($userRole);
+        $this->user->addRole($role);
         $this->assertTrue($this->user->hasRole('admin'));
         $this->assertFalse($this->user->hasRole('moderator'));
     }

@@ -2,7 +2,7 @@
     "name": "locky42/leopard-user",
     "description": "A library for handling user authentication and management.",
     "type": "library",
-    "version": "0.0.1",
+    "version": "dev-main",
     "authors": [
         {
             "name": "Максим Зінченко",
@@ -20,7 +20,10 @@
     "autoload": {
         "psr-4": {
             "Leopard\\User\\": "src/"
-        }
+        },
+        "files": [
+            "bootstrap.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {

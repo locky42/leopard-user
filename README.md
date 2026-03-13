@@ -16,6 +16,42 @@
 - PHP `>= 8.3`
 - `doctrine/orm ^3`
 
+## Testing
+
+You can run package tests via PHPUnit or using the repository helper script.
+
+- Run PHPUnit directly:
+
+```bash
+vendor/bin/phpunit --testsuite=leopard-user
+```
+
+- Using the repository helper script (from project root):
+
+```bash
+./run-tests.sh leopard-user
+```
+
+The helper accepts either a PHPUnit `testsuite` name (as above) or a composer test script (for example `test:admin`).
+
+## Doctrine integration
+
+This package registers its entity mappings without overwriting the global metadata driver. It uses `getMetadataDriverImpl()` to merge package model paths into the existing driver. This prevents one package from hiding mappings from another package (which would otherwise result in only one package's tables being created).
+
+If you're writing your own package bootstrap, follow the same approach:
+
+1. Get the current driver with `$config->getMetadataDriverImpl()`.
+2. If the driver is a `MappingDriverChain`, call `addDriver()` to register an `AttributeDriver` for your package paths and namespace.
+3. If it's a single driver, create a `MappingDriverChain`, add the existing driver and then add your package's `AttributeDriver`, then call `$config->setMetadataDriverImpl($chain)` once.
+
+Example (conceptual):
+
+```php
+$existing = $config->getMetadataDriverImpl();
+// if $existing is a MappingDriverChain: $existing->addDriver(new AttributeDriver([$paths]), 'My\\Pkg\\Models');
+// otherwise create a chain, add $existing and your AttributeDriver, then set it back with setMetadataDriverImpl
+```
+
 ## Quick Start
 
 ### Authentication

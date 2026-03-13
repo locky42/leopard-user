@@ -5,8 +5,6 @@ namespace Leopard\User\Tests;
 use Leopard\User\Models\User;
 use Leopard\User\Models\Role;
 use Leopard\User\Models\Permission;
-use Leopard\User\Models\UserRole;
-use Leopard\User\Models\RolePermissions;
 use Leopard\User\Services\AuthorizationService;
 use PHPUnit\Framework\TestCase;
 
@@ -47,18 +45,12 @@ class AuthorizationServiceTest extends TestCase
 
     private function assignRoleToUser(User $user, Role $role): void
     {
-        $userRole = new UserRole();
-        $userRole->setUser($user);
-        $userRole->setRole($role);
-        $user->addRole($userRole);
+        $user->addRole($role);
     }
 
     private function assignPermissionToRole(Role $role, Permission $permission): void
     {
-        $rolePermission = new RolePermissions();
-        $rolePermission->setRole($role);
-        $rolePermission->setPermission($permission);
-        $role->addPermission($rolePermission);
+        $role->addPermission($permission);
     }
 
     public function testHasRoleWhenUserHasRole(): void
