@@ -1,12 +1,32 @@
 <?php
 
-use Doctrine\ORM\Events;
-use Doctrine\ORM\Tools\ResolveTargetEntityListener;
-use Leopard\Doctrine\EntityManager;
 use Leopard\Events\EventManager;
-use Leopard\Doctrine\Events\InitEntityManagerEvent;
+use Leopard\Doctrine\EntityManager;
+use Leopard\Doctrine\Events\AfterInitEntityManagerEvent;
+use Leopard\Doctrine\Events\BeforeInitEntityManagerEvent;
+use Leopard\Doctrine\ResolveTargetEntityRegistry;
 
-EventManager::addEvent(new InitEntityManagerEvent(), function () {
+EventManager::addEvent(new BeforeInitEntityManagerEvent(), function () {
+    ResolveTargetEntityRegistry::addResolveTargetEntity(
+        \Leopard\User\Contracts\Models\UserInterface::class,
+        \Leopard\User\Models\BaseUser::class,
+        []
+    );
+
+    ResolveTargetEntityRegistry::addResolveTargetEntity(
+        \Leopard\User\Contracts\Models\RoleInterface::class,
+        \Leopard\User\Models\BaseRole::class,
+        []
+    );
+
+    ResolveTargetEntityRegistry::addResolveTargetEntity(
+        \Leopard\User\Contracts\Models\PermissionInterface::class,
+        \Leopard\User\Models\BasePermission::class,
+        []
+    );
+});
+
+EventManager::addEvent(new AfterInitEntityManagerEvent(), function () {
     $entityManager = EntityManager::getEntityManager();
     $config = $entityManager->getConfiguration();
     $paths = [ __DIR__ . '/src/Models' ];
@@ -14,27 +34,4 @@ EventManager::addEvent(new InitEntityManagerEvent(), function () {
     /** @var Doctrine\ORM\Mapping\Driver\AttributeDriver $existingDriver */
     $existingDriver = $config->getMetadataDriverImpl();
     $existingDriver->addPaths($paths);
-
-    $evm = $entityManager->getEventManager();
-    $resolveTargetEntityListener = new ResolveTargetEntityListener();
-
-    $resolveTargetEntityListener->addResolveTargetEntity(
-        \Leopard\User\Contracts\Models\UserInterface::class,
-        \Leopard\User\Models\User::class, []
-    );
-
-    $resolveTargetEntityListener->addResolveTargetEntity(
-        \Leopard\User\Contracts\Models\RoleInterface::class,
-        \Leopard\User\Models\Role::class, []
-    );
-
-    $resolveTargetEntityListener->addResolveTargetEntity(
-        \Leopard\User\Contracts\Models\PermissionInterface::class,
-        \Leopard\User\Models\Permission::class, []
-    );
-
-    $evm->addEventListener(
-        [Events::loadClassMetadata],
-        $resolveTargetEntityListener
-    );
 });

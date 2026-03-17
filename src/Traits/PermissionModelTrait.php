@@ -2,8 +2,9 @@
 
 namespace Leopard\User\Traits;
 
-use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\Common\Collections\ArrayCollection;
 use Leopard\User\Contracts\Models\RoleInterface;
 
 /**
@@ -20,6 +21,9 @@ trait PermissionModelTrait
 
     #[ORM\Column(type: "string", length: 255, unique: true)]
     protected string $name;
+
+    #[ORM\Column(type: "string", length: 255, nullable: true)]
+    protected ?string $description = null;
 
     #[ORM\ManyToMany(targetEntity: RoleInterface::class, mappedBy: "permissions")]
     protected $roles;
@@ -43,9 +47,9 @@ trait PermissionModelTrait
     /**
      * Get the roles associated with the permission.
      *
-     * @return ArrayCollection
+     * @return Collection
      */
-    public function getRoles(): ArrayCollection
+    public function getRoles(): Collection
     {
         return $this->roles;
     }
@@ -107,6 +111,26 @@ trait PermissionModelTrait
     }
 
     /**
+     * Get the description of the permission.
+     *
+     * @return string|null
+     */
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    /**
+     * Set the description of the permission.
+     *
+     * @param string|null $description
+     */
+    public function setDescription(?string $description): void
+    {
+        $this->description = $description;
+    }
+
+    /**
      * Get the creation date of the permission.
      *
      * @return \DateTime
@@ -156,6 +180,7 @@ trait PermissionModelTrait
         return [
             'id' => $this->id,
             'name' => $this->name,
+            'description' => $this->description,
             'createdAt' => $this->createdAt->format('Y-m-d H:i:s'),
             'updatedAt' => $this->updatedAt->format('Y-m-d H:i:s'),
         ];

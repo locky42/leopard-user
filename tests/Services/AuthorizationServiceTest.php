@@ -2,9 +2,9 @@
 
 namespace Leopard\User\Tests;
 
-use Leopard\User\Models\User;
-use Leopard\User\Models\Role;
-use Leopard\User\Models\Permission;
+use Leopard\User\Models\BaseUser as User;
+use Leopard\User\Models\BaseRole as Role;
+use Leopard\User\Models\BasePermission as Permission;
 use Leopard\User\Services\AuthorizationService;
 use PHPUnit\Framework\TestCase;
 

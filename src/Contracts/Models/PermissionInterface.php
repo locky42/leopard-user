@@ -2,7 +2,7 @@
 
 namespace Leopard\User\Contracts\Models;
 
-use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 /**
  * Interface PermissionInterface
@@ -29,6 +29,20 @@ interface PermissionInterface
      * @param string $name
      */
     public function setName(string $name): void;
+
+    /**
+     * Get the description of the permission.
+     *
+     * @return string|null
+     */
+    public function getDescription(): ?string;
+
+    /**
+     * Set the description of the permission.
+     *
+     * @param string|null $description
+     */
+    public function setDescription(?string $description): void;
 
     /**
      * Get the creation date of the permission.
@@ -68,9 +82,9 @@ interface PermissionInterface
     /**
      * Get the roles that have this permission.
      *
-     * @return ArrayCollection
+     * @return Collection
      */
-    public function getRoles(): ArrayCollection;
+    public function getRoles(): Collection;
 
     /**
      * Add a role to this permission.

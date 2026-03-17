@@ -2,8 +2,8 @@
 
 namespace Leopard\User\Tests;
 
-use Leopard\User\Models\User;
-use Leopard\User\Models\Role;
+use Leopard\User\Models\BaseUser as User;
+use Leopard\User\Models\BaseRole as Role;
 use PHPUnit\Framework\TestCase;
 
 class UserTest extends TestCase

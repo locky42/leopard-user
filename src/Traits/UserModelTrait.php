@@ -2,9 +2,10 @@
 
 namespace Leopard\User\Traits;
 
-use Leopard\User\Contracts\Models\RoleInterface;
-use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\Common\Collections\ArrayCollection;
+use Leopard\User\Contracts\Models\RoleInterface;
 
 /**
  * Trait UserModelTrait
@@ -35,6 +36,14 @@ trait UserModelTrait
 
     #[ORM\Column(type: "boolean", options: ["default" => true])]
     protected bool $isActive = true;
+
+    /**
+     * Type hint used to store concrete class name for the model.
+     * Declared to avoid creation of dynamic properties on PHP 8.2+
+     *
+     * @var string
+     */
+    protected string $type = '';
 
     /**
      * UserModelTrait constructor.
@@ -91,9 +100,9 @@ trait UserModelTrait
     /**
      * Get the roles associated with the user.
      *
-     * @return ArrayCollection
+     * @return Collection
      */
-    public function getRoles(): ArrayCollection
+    public function getRoles(): Collection
     {
         return $this->roles;
     }

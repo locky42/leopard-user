@@ -2,7 +2,7 @@
 
 namespace Leopard\User\Tests;
 
-use Leopard\User\Models\User;
+use Leopard\User\Models\BaseUser as User;
 use Leopard\User\Services\AuthenticationService;
 use PHPUnit\Framework\TestCase;
 

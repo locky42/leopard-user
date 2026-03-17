@@ -2,9 +2,8 @@
 
 namespace Leopard\User\Tests;
 
-use Leopard\User\Models\Role;
-use Leopard\User\Models\Permission;
-use Leopard\User\Models\RolePermissions;
+use Leopard\User\Models\BaseRole as Role;
+use Leopard\User\Models\BasePermission as Permission;
 use PHPUnit\Framework\TestCase;
 
 class RoleTest extends TestCase

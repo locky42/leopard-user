@@ -2,7 +2,7 @@
 
 namespace Leopard\User\Tests;
 
-use Leopard\User\Models\Permission;
+use Leopard\User\Models\BasePermission as Permission;
 use PHPUnit\Framework\TestCase;
 
 class PermissionTest extends TestCase

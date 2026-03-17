@@ -2,7 +2,7 @@
 
 namespace Leopard\User\Contracts\Models;
 
-use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 /**
  * Interface UserInterface
@@ -41,9 +41,9 @@ interface UserInterface
     /**
      * Get the roles of the user.
      *
-     * @return ArrayCollection
+     * @return Collection
      */
-    public function getRoles(): ArrayCollection;
+    public function getRoles(): Collection;
 
     /**
      * Add a role to the user.

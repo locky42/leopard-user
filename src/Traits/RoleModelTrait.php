@@ -2,10 +2,11 @@
 
 namespace Leopard\User\Traits;
 
-use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Mapping as ORM;
-use Leopard\User\Contracts\Models\PermissionInterface;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\Common\Collections\ArrayCollection;
 use Leopard\User\Contracts\Models\UserInterface;
+use Leopard\User\Contracts\Models\PermissionInterface;
 
 /**
  * Trait RoleModelTrait
@@ -120,9 +121,9 @@ trait RoleModelTrait
     /**
      * Get the permissions associated with the role.
      *
-     * @return ArrayCollection
+     * @return Collection
      */
-    public function getPermissions(): ArrayCollection
+    public function getPermissions(): Collection
     {
         return $this->permissions;
     }
@@ -176,9 +177,9 @@ trait RoleModelTrait
     /**
      * Get the users associated with the role.
      *
-     * @return ArrayCollection
+     * @return Collection
      */
-    public function getUsers(): ArrayCollection
+    public function getUsers(): Collection
     {
         return $this->users;
     }
